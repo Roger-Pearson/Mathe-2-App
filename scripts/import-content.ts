@@ -1,0 +1,1 @@
+// Import nach Supabase
