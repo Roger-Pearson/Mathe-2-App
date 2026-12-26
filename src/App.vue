@@ -1,27 +1,13 @@
-<script setup lang="ts">
-  import { ref, onMounted } from 'vue'
-  import { supabase } from '../utils/supabase'
-  
-  const tests = ref<{ id: number; created_at: string }[]>([])
+<script lang="ts">
+import { defineComponent } from 'vue'
+import { RouterView } from 'vue-router'
 
-  async function getTests() {
-    const { data, error, status } = await supabase.from('Test').select()
-    if (error) {
-      console.error('Supabase-Request fehlgeschlagen:', status, error.code, error.message)
-      return
-    }
-    data[0].created_at = new Date(data[0].created_at).toLocaleDateString();
-    tests.value = data ?? []
-  }
-
-  onMounted(() => {
-    getTests()
-  })
-
+export default defineComponent({
+  name: 'App',
+  components: { RouterView },
+})
 </script>
 
 <template>
-  <ul>
-    <li v-for="test in tests" :key="test.id">{{ test.created_at }}</li>
-  </ul>
+  <RouterView />
 </template>

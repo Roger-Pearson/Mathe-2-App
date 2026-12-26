@@ -1,6 +1,21 @@
-# .
+# stetig
 
-This template should help get you started developing with Vue 3 in Vite.
+Lern-App für Mathe 2: jeden Tag eine kurze Runde. Aktuell reine UI mit Dummy-Daten, ohne Backend.
+Ein Reload setzt den Stand zurück.
+
+## Aufbau
+
+| Ordner | Inhalt |
+| --- | --- |
+| `src/components/base` | Bausteine ohne Fachbezug (Button, Input, Sheet, …) |
+| `src/components/math` | KaTeX: `MathFormula` für Formeln, `MathText` für Text mit `$…$` |
+| `src/components/*` | Komponenten je Bereich, nur Props und Events, kein Store-Zugriff |
+| `src/views` | Bildschirme, verbinden Stores und Komponenten |
+| `src/stores` | Dummy-Zustand für Profil und laufende Runde |
+| `src/data` | Dummy-Aufgaben, Themen, Formelkarten |
+
+Konventionen: Options API, Tailwind CSS, Tests in `__tests__` neben dem Code. Die Farbe eines Themas
+kommt über `.topic-blue` usw. und wird mit `bg-topic` / `text-topic` verwendet.
 
 ## Recommended IDE Setup
 
